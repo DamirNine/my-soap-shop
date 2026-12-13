@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Товар — Emilia Hortis</title>
-  <link rel="stylesheet" href="style.css?v=56">
+  <title>Товар — Emi Hortis</title>
+  <link rel="stylesheet" href="style.css?v=57">
   <style>
     .product-page {
       max-width: 900px;
@@ -157,17 +157,6 @@
       transition: background 0.18s;
     }
     .btn-tg-big:hover { background: var(--green2); }
-    .btn-cart { margin-top: 10px; background: var(--green2); }
-    .btn-cart:hover { background: #2e5039; }
-    .cart-toast {
-      display: none;
-      margin-top: 8px;
-      text-align: center;
-      font-size: 14px;
-      color: var(--green);
-      font-weight: 600;
-    }
-
     @media (max-width: 700px) {
       .product-page { grid-template-columns: 1fr; gap: 28px; padding: 0 20px; margin: 36px auto; }
     }
@@ -180,7 +169,7 @@
   </div>
 
   <script>document.write('<script src="products.js?v=' + Date.now() + '"><\/script>')</script>
-  <script src="nav.js?v=10"></script>
+  <script src="nav.js?v=11"></script>
   <script>
   const CAT_LABEL = {
     soap: 'Мыло', face: 'Для лица', body: 'Для тела', hair: 'Для волос', tea: 'Чаи', set: 'Наборы'
@@ -198,7 +187,7 @@
   if (!p) {
     container.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:80px;color:var(--muted)">Товар не найден</div>';
   } else {
-    document.title = `${p.name.replace(/ для .+/, '')} — Emilia Hortis`;
+    document.title = `${p.name.replace(/ для .+/, '')} — Emi Hortis`;
     const backHref = CAT_PAGE[p.category]  || 'cosmetics.html';
     const backLabel= CAT_LABEL[p.category] || 'Каталог';
     const priceHtml  = p.price  ? `<span class="product-page-price">${p.price.toLocaleString('ru')} ₽</span>` : '';
@@ -228,8 +217,6 @@
             <a href="https://max.ru/u/f9LHodD0cOJED4Pjd_kQjh36VllBLFJ6e9O1iuunwgQ6yELzlDR-bTbPFfg" target="_blank">MAX</a>
           </div>
         </div>
-        <button class="btn-tg-big btn-cart" onclick="addToCart(${p.id}, '${p.name.replace(/'/g,"\\'")}')">В корзину</button>
-        <div class="cart-toast" id="cart-toast">Добавлено в корзину ✓</div>
       </div>`;
 
     buildCarousel(document.getElementById('carousel-container'), allImages);

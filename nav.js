@@ -53,7 +53,7 @@ document.addEventListener('click', (e) => {
   const header = `
     <header>
       <a href="index.html" class="logo">
-        <span class="logo-title">Emilia Hortis</span>
+        <span class="logo-title">Emi Hortis</span>
         <span class="logo-sub">С заботой от природы</span>
       </a>
       <nav class="main-nav">
@@ -61,10 +61,6 @@ document.addEventListener('click', (e) => {
         <a href="index.html#catalog" class="nav-link ${catalogActive}">Каталог</a>
         <a href="index.html#about" class="nav-link">Обо мне</a>
         <a href="index.html#contacts" class="nav-link">Контакты</a>
-        <a href="cart.html" class="nav-cart ${isActive('cart.html')}" id="nav-cart-link" title="Корзина">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          <span class="cart-badge" id="nav-cart-count" style="display:none">0</span>
-        </a>
         <div class="contact-menu">
           <button class="btn-tg" onclick="toggleContactMenu(this)">Написать</button>
           <div class="contact-dropdown">
@@ -78,7 +74,7 @@ document.addEventListener('click', (e) => {
 
   const footer = `
     <footer>
-      <div class="footer-logo">Emilia Hortis</div>
+      <div class="footer-logo">Emi Hortis</div>
       <div class="contact-menu footer-cta-wrap">
         <button class="footer-cta" onclick="toggleContactMenu(this)">Написать</button>
         <div class="contact-dropdown">
@@ -92,7 +88,7 @@ document.addEventListener('click', (e) => {
           <img src="https://cdn.simpleicons.org/telegram/4a7c59" alt="Telegram" onerror="this.outerHTML='Telegram'">
           <span>Telegram<br>канал</span>
         </a>
-        <a href="https://www.instagram.com/emilia_hortis" target="_blank" class="footer-icon">
+        <a href="https://www.instagram.com/emi_hortis" target="_blank" class="footer-icon">
           <img src="https://cdn.simpleicons.org/instagram/4a7c59" alt="Instagram" onerror="this.outerHTML='Instagram'">
           <span>Instagram</span>
         </a>
@@ -102,24 +98,10 @@ document.addEventListener('click', (e) => {
         </a>
       </div>
       <div class="footer-sub" style="margin-top: 16px; margin-bottom: 12px;">Москва</div>
-      <div class="footer-copy">© 2026 Emilia Hortis</div>
+      <div class="footer-copy">© 2026 Emi Hortis</div>
     </footer>
   `;
 
   document.body.insertAdjacentHTML('afterbegin', header);
   document.body.insertAdjacentHTML('beforeend', footer);
-
-  window.updateCartCount = function () {
-    const cart  = JSON.parse(localStorage.getItem('dami_cart') || '[]');
-    const badge = document.getElementById('nav-cart-count');
-    if (!badge) return;
-    const total = cart.reduce((s, i) => s + (i.qty || 1), 0);
-    if (total) {
-      badge.textContent = total;
-      badge.style.display = 'flex';
-    } else {
-      badge.style.display = 'none';
-    }
-  };
-  window.updateCartCount();
 })();

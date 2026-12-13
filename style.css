@@ -79,32 +79,6 @@ header {
   color: var(--text);
 }
 
-.nav-cart {
-  position: relative;
-  display: flex;
-  align-items: center;
-  padding: 8px 12px;
-  color: var(--text);
-  border-radius: 5px;
-  transition: background 0.18s;
-}
-.nav-cart:hover { background: #f9d8cc; }
-.nav-cart.active { background: #f9d8cc; }
-.cart-badge {
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  background: var(--green);
-  color: #fff;
-  border-radius: 50%;
-  width: 17px;
-  height: 17px;
-  font-size: 10px;
-  font-weight: 700;
-  align-items: center;
-  justify-content: center;
-}
-
 .nav-contact-btn {
   background: none;
   border: none;
@@ -355,44 +329,6 @@ header {
   transition: background 0.18s;
 }
 .product-btn:hover { background: var(--green2); }
-.btn-add-cart {
-  display: block;
-  width: 100%;
-  padding: 8px 0;
-  background: none;
-  border: 1.5px solid var(--green);
-  border-radius: 8px;
-  color: var(--green);
-  font-family: 'Raleway', sans-serif;
-  font-size: 13px;
-  letter-spacing: 0.5px;
-  cursor: pointer;
-  transition: background 0.18s, color 0.18s;
-}
-.btn-add-cart:hover { background: var(--green); color: #fff; }
-.btn-add-cart:disabled { background: var(--green); color: #fff; opacity: 0.8; cursor: default; }
-.card-qty-ctrl { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.card-in-cart-label { font-size: 11px; color: var(--green); letter-spacing: 0.3px; font-weight: 600; }
-.card-qty-row { display: flex; align-items: center; gap: 8px; }
-.qty-btn {
-  width: 28px;
-  height: 28px;
-  border: 1.5px solid var(--green);
-  border-radius: 50%;
-  background: none;
-  color: var(--green);
-  font-size: 17px;
-  line-height: 1;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.18s, color 0.18s;
-}
-.qty-btn:hover { background: var(--green); color: #fff; }
-.qty-val { font-size: 16px; font-weight: 600; min-width: 22px; text-align: center; color: var(--text); }
-.btn-cart-send { background: none; border: 1.5px solid var(--green); color: var(--green); }
-.btn-cart-send:hover { background: var(--green); color: #fff; }
 
 /* ─── FILTER TABS (cosmetics page) ─── */
 .filter-bar {
@@ -602,10 +538,6 @@ footer {
   .product-skin { font-size: 10px; }
   .product-desc { font-size: 11px; margin-bottom: 8px; }
   .product-weight { font-size: 11px; }
-  .btn-add-cart { font-size: 11px; padding: 7px 10px; }
-  .card-in-cart-label { font-size: 10px; }
-  .qty-val { font-size: 13px; }
-  .qty-btn { width: 24px; height: 24px; font-size: 16px; }
   .about-section { padding: 48px 0 4px; }
   .about-inner { padding: 0 12px; flex-direction: column; gap: 16px; }
   .about-img { width: 75%; }
