@@ -1,4 +1,4 @@
-// Обновлено через панель управления Emilia Hortis: 13.12.2026, 18:28:04
+// Обновлено через панель управления Emilia Hortis: 13.12.2026, 18:28:31
 
 const PRODUCTS = [
 
@@ -122,7 +122,7 @@ const PRODUCTS = [
     description: "",
     weight: null, price: null, image: "images/img_4807.jpg", images: ["images/img_4759.jpg"], featured: false },
 
-  { id: 35, name: "МАНДАРИНОВЫЙ МАРМЕЛАД для всех типов кожи", category: "soap", subcategory: "archive",
+  { id: 35, name: "МАНДАРИНОВЫЙ МАРМЕЛАД для всех типов кожи", category: "soap", subcategory: "all",
     description: "",
     weight: null, price: null, image: "images/img_5060.jpg", featured: false },
 
