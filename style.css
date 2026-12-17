@@ -549,6 +549,13 @@ footer {
 }
 
 /* ─── RESPONSIVE ─── */
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+  .hero {
+    background-position: center 25%;
+    padding-bottom: clamp(90px, 14vh, 135px);
+  }
+}
+
 @media (max-width: 768px) {
   .btn-primary { font-size: 12px; padding: 10px 22px; letter-spacing: 1px; }
   .btn-outline { font-size: 12px; padding: 10px 22px; letter-spacing: 1px; }
