@@ -60,7 +60,10 @@ document.addEventListener('click', (e) => {
           <a href="index.html#contacts" class="header-panel-link">Контакты</a>
         </nav>
       </div>
-      <a href="index.html" class="logo-title">Emi Hortis</a>
+      <a href="index.html" class="header-brand">
+        <span class="logo-title">Emi Hortis</span>
+        <span class="logo-year">2016</span>
+      </a>
       <div class="header-actions">
         <button type="button" class="header-button" aria-label="Поиск" aria-expanded="false" aria-controls="header-search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.2 15.2 4.8 4.8"/></svg>
