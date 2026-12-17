@@ -578,6 +578,13 @@ footer {
   .page-hero-title { font-size: 26px; letter-spacing: 2px; }
 }
 
+@media (max-width: 768px) and (orientation: portrait) {
+  .hero {
+    min-height: calc(100svh - 64px);
+    padding-bottom: 25svh;
+  }
+}
+
 @media (max-width: 480px) {
   .hero-title { font-size: 68px; margin-top: 20px; margin-bottom: 6px; }
   .hero-sub { font-size: 15px; letter-spacing: 1.5px; margin-bottom: 20px; }
