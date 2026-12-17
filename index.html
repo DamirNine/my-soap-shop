@@ -6,12 +6,13 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <title>Emi Hortis — Натуральная косметика</title>
-  <link rel="stylesheet" href="style.css?v=62">
+  <link rel="stylesheet" href="style.css?v=63">
 </head>
 <body>
 
   <!-- Hero -->
   <section class="hero" id="hero-section">
+    <div class="hero-photo" aria-hidden="true"></div>
     <div class="hero-sub">С заботой от природы</div>
     <div class="hero-btns">
       <a href="#catalog" class="btn-primary">Смотреть каталог</a>
@@ -69,13 +70,10 @@
       if (typeof CONFIG === 'undefined') return;
       if (CONFIG.hero && CONFIG.hero.image) {
         var heroEl = document.getElementById('hero-section');
-        var isMob = window.innerWidth <= 768;
-        var imgSrc = (isMob && CONFIG.hero.imageMobile) ? CONFIG.hero.imageMobile : CONFIG.hero.image;
-        heroEl.style.setProperty('background-image', "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('" + imgSrc + "')", 'important');
-        heroEl.style.setProperty('background-size', 'cover', 'important');
-        heroEl.style.backgroundRepeat = "no-repeat";
-        var pos = isMob ? 'center 30%' : 'center 35%';
-        heroEl.style.setProperty('background-position', pos, 'important');
+        heroEl.style.setProperty('--hero-image', "url('" + CONFIG.hero.image + "')");
+        if (CONFIG.hero.imageMobile) {
+          heroEl.style.setProperty('--hero-mobile-image', "url('" + CONFIG.hero.imageMobile + "')");
+        }
       }
       if (CONFIG.about && CONFIG.about.image)
         document.getElementById('about-img').src = CONFIG.about.image;
