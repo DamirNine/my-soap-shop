@@ -556,29 +556,9 @@ footer {
   .header-actions { gap: 0; }
   html { scroll-padding-top: 64px; }
   .hero {
-    --hero-photo: var(--hero-mobile-image, var(--hero-image, url('images/hero-mobile.jpg')));
-    position: relative;
-    isolation: isolate;
-    background-image: none;
+    background-position: center 30%;
     min-height: 115vh;
     padding: 60px 20px 360px;
-  }
-  .hero-photo {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-  }
-  .hero-photo::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--hero-background) center 30% / cover no-repeat;
-    /* Limit the left shift to the photo available beyond the right edge. */
-    background-position-x: max(100%, 50% - 10px);
-    transform: scale(1.2);
-    transform-origin: right 40%;
   }
   .hero-btns { flex-direction: column; align-items: center; }
   .footer-logo { font-family: 'Oregano', cursive; }
@@ -607,7 +587,33 @@ footer {
   .page-hero-title { font-size: 26px; letter-spacing: 2px; }
 }
 
-@media (max-width: 768px) and (orientation: portrait) {
+@media (max-width: 768px) and (hover: none) and (pointer: coarse) {
+  .hero {
+    --hero-photo: var(--hero-mobile-image, var(--hero-image, url('images/hero-mobile.jpg')));
+    position: relative;
+    isolation: isolate;
+    background-image: none;
+  }
+  .hero-photo {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+  }
+  .hero-photo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--hero-background) center 30% / cover no-repeat;
+    /* Limit the left shift to the photo available beyond the right edge. */
+    background-position-x: max(100%, 50% - 10px);
+    transform: scale(1.2);
+    transform-origin: right 40%;
+  }
+}
+
+@media (max-width: 768px) and (hover: none) and (pointer: coarse) and (orientation: portrait) {
   .hero {
     min-height: calc(100svh - 64px);
     padding-bottom: 25svh;
