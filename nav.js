@@ -104,7 +104,7 @@ document.addEventListener('click', (e) => {
           <img src="https://cdn.simpleicons.org/instagram/4a7c59" alt="Instagram" onerror="this.outerHTML='Instagram'">
           <span>Instagram</span>
         </a>
-        <a href="https://vk.ru/emiliahortis" target="_blank" class="footer-icon">
+        <a id="footer-vk-link" href="https://vk.ru/emiliahortis" target="_blank" class="footer-icon">
           <img src="https://cdn.simpleicons.org/vk/4a7c59" alt="VK" onerror="this.outerHTML='VK'">
           <span>VK</span>
         </a>
@@ -116,6 +116,15 @@ document.addEventListener('click', (e) => {
 
   document.body.insertAdjacentHTML('afterbegin', header);
   document.body.insertAdjacentHTML('beforeend', footer);
+
+  const vkLink = document.getElementById('footer-vk-link');
+  const mobileLayout = window.matchMedia('(max-width: 768px)');
+  const desktopVkUrl = vkLink.href;
+  function updateVkLink({ matches }) {
+    vkLink.href = matches ? 'https://vk.ru/emihortis' : desktopVkUrl;
+  }
+  updateVkLink(mobileLayout);
+  mobileLayout.addEventListener?.('change', updateVkLink);
 
   const siteHeader = document.querySelector('.site-header');
   const searchInput = siteHeader.querySelector('#header-search input');
