@@ -29,82 +29,103 @@ body {
 a { text-decoration: none; color: inherit; }
 
 /* ─── HEADER ─── */
-header {
-  background: var(--white);
-  border-bottom: 1px solid var(--border);
-  padding: 0 48px;
+.site-header {
+  --header-gutter: clamp(10px, 4vw, 48px);
   position: sticky;
   top: 0;
   z-index: 100;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   height: 72px;
+  padding: 0 var(--header-gutter);
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
 }
+.header-menu { justify-self: start; }
+.header-actions { display: flex; justify-self: end; align-items: center; gap: 4px; }
 
-.logo { display: flex; flex-direction: column; line-height: 1; }
 .logo-title {
   font-family: 'Pinyon Script', 'Marck Script', cursive;
-  font-size: 40px;
+  font-size: clamp(27px, 8.5vw, 46px);
+  line-height: 1;
   color: var(--text);
   letter-spacing: 1px;
   font-weight: 400;
-}
-.logo-sub {
-  font-family: 'Raleway', sans-serif;
-  font-size: 11px;
-  letter-spacing: 3px;
-  color: var(--muted);
-  text-transform: uppercase;
-  margin-top: 1px;
-}
-
-.main-nav { display: flex; align-items: center; gap: 4px; }
-
-.nav-link {
-  display: block;
-  padding: 10px 18px;
-  font-family: 'Raleway', sans-serif;
-  font-size: 16px;
-  letter-spacing: 1.5px;
-  color: var(--text);
-  text-transform: uppercase;
-  border-radius: 5px;
-  transition: background 0.18s, color 0.18s;
-  cursor: pointer;
   white-space: nowrap;
 }
-.nav-link:hover, .nav-link.active {
-  background: #f9d8cc;
+.header-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   color: var(--text);
-}
-
-.nav-contact-btn {
   background: none;
-  border: none;
-  font-family: inherit;
-  font-size: inherit;
-  font-weight: inherit;
-  letter-spacing: inherit;
-  color: inherit;
+  border: 0;
+  border-radius: 6px;
   cursor: pointer;
 }
+.header-button svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.header-button:hover,
+.header-button[aria-expanded="true"],
+.header-panel-link:hover,
+.header-panel-link.active { background: var(--cream); }
 
-.btn-tg {
-  margin-left: 12px;
-  padding: 10px 20px;
-  background: #4a7c59;
-  color: var(--white);
-  border: none;
-  cursor: pointer;
-  border-radius: 7px;
-  font-family: 'Raleway', sans-serif;
+.header-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: var(--header-gutter);
+  min-width: 160px;
+  padding: 6px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow2);
   font-size: 15px;
-  letter-spacing: 1px;
-  transition: background 0.18s;
-  white-space: nowrap;
 }
-.btn-tg:hover { background: var(--green2); }
+.header-navigation {
+  left: var(--header-gutter);
+  right: auto;
+  min-width: 190px;
+}
+.header-panel-link {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+.header-search {
+  width: min(390px, calc(100vw - var(--header-gutter) - var(--header-gutter)));
+  padding: 10px;
+}
+.header-search input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+  color: var(--text);
+  background: var(--white);
+}
+.search-status:empty,
+.search-results:empty { display: none; }
+.search-status { padding: 8px 4px 0; }
+.search-results {
+  max-height: min(50vh, 360px);
+  margin-top: 6px;
+  overflow-y: auto;
+  list-style: none;
+}
+.site-header :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 
 /* Telegram/MAX choice dropdown под кнопкой «Написать»/«Заказать» */
 .contact-menu { position: relative; }
@@ -513,13 +534,11 @@ footer {
 
 /* ─── RESPONSIVE ─── */
 @media (max-width: 768px) {
-  header { padding: 0 20px; height: auto; flex-wrap: wrap; gap: 10px; padding: 12px 20px; }
-  .main-nav { flex-wrap: wrap; gap: 2px; }
-  .nav-link { font-size: 11px; padding: 6px 10px; letter-spacing: 1px; }
-  .btn-tg { font-size: 12px; padding: 7px 13px; margin-left: 6px; }
   .btn-primary { font-size: 12px; padding: 10px 22px; letter-spacing: 1px; }
   .btn-outline { font-size: 12px; padding: 10px 22px; letter-spacing: 1px; }
-  html { scroll-padding-top: 140px; }
+  .site-header { height: 64px; }
+  .header-actions { gap: 0; }
+  html { scroll-padding-top: 64px; }
   .hero { padding: 60px 20px; padding-bottom: 360px; background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('images/hero-mobile.jpg') !important; background-size: cover !important; background-position: center 30% !important; min-height: 115vh; }
   .hero-btns { flex-direction: column; align-items: center; }
   .footer-links { flex-direction: row; flex-wrap: nowrap; gap: 16px; justify-content: center; }

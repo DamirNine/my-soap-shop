@@ -51,24 +51,36 @@ document.addEventListener('click', (e) => {
   const catalogActive = catalogPages.includes(page) ? 'active' : '';
 
   const header = `
-    <header>
-      <a href="index.html" class="logo">
-        <span class="logo-title">Emi Hortis</span>
-        <span class="logo-sub">С заботой от природы</span>
-      </a>
-      <nav class="main-nav">
-        <a href="index.html" class="nav-link ${isActive('index.html')}">Главная</a>
-        <a href="index.html#catalog" class="nav-link ${catalogActive}">Каталог</a>
-        <a href="index.html#about" class="nav-link">Обо мне</a>
-        <a href="index.html#contacts" class="nav-link">Контакты</a>
-        <div class="contact-menu">
-          <button class="btn-tg" onclick="toggleContactMenu(this)">Написать</button>
-          <div class="contact-dropdown">
-            <a href="https://t.me/EmiliyaT" target="_blank">Telegram</a>
-            <a href="${MAX_LINK}" target="_blank">MAX</a>
-          </div>
+    <header class="site-header">
+      <div class="header-menu">
+        <button type="button" class="header-button" aria-label="Меню" aria-expanded="false" aria-controls="header-navigation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <nav id="header-navigation" class="header-panel header-navigation" aria-label="Основное меню" hidden>
+          <a href="index.html" class="header-panel-link ${isActive('index.html')}">Главная</a>
+          <a href="index.html#catalog" class="header-panel-link ${catalogActive}">Каталог</a>
+          <a href="index.html#about" class="header-panel-link">Обо мне</a>
+          <a href="index.html#contacts" class="header-panel-link">Контакты</a>
+        </nav>
+      </div>
+      <a href="index.html" class="logo-title">Emi Hortis</a>
+      <div class="header-actions">
+        <button type="button" class="header-button" aria-label="Поиск" aria-expanded="false" aria-controls="header-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.2 15.2 4.8 4.8"/></svg>
+        </button>
+        <div id="header-search" class="header-panel header-search" role="search" aria-label="Поиск по каталогу" hidden>
+          <input type="search" aria-label="Поиск по каталогу" placeholder="Поиск по каталогу" autocomplete="off">
+          <p class="search-status" role="status"></p>
+          <ul class="search-results" aria-label="Результаты поиска"></ul>
         </div>
-      </nav>
+        <button type="button" class="header-button" aria-label="Написать" aria-expanded="false" aria-controls="header-contact">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M8 9h8m-8 3h6"/></svg>
+        </button>
+        <div id="header-contact" class="header-panel header-contact" hidden>
+          <a href="https://t.me/EmiliyaT" target="_blank" rel="noopener" class="header-panel-link">Telegram</a>
+          <a href="${MAX_LINK}" target="_blank" rel="noopener" class="header-panel-link">MAX</a>
+        </div>
+      </div>
     </header>
   `;
 
@@ -104,4 +116,94 @@ document.addEventListener('click', (e) => {
 
   document.body.insertAdjacentHTML('afterbegin', header);
   document.body.insertAdjacentHTML('beforeend', footer);
+
+  const siteHeader = document.querySelector('.site-header');
+  const searchInput = siteHeader.querySelector('#header-search input');
+  const searchStatus = siteHeader.querySelector('.search-status');
+  const searchResults = siteHeader.querySelector('.search-results');
+  let openButton;
+
+  function panelFor(button) {
+    return document.getElementById(button.getAttribute('aria-controls'));
+  }
+
+  function closePanel(restoreFocus = false) {
+    if (!openButton) return;
+    panelFor(openButton).hidden = true;
+    openButton.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) openButton.focus();
+    openButton = null;
+  }
+
+  siteHeader.addEventListener('click', event => {
+    const button = event.target.closest('.header-button');
+    if (!button) {
+      if (event.target.closest('.header-panel a')) closePanel();
+      return;
+    }
+    const alreadyOpen = button === openButton;
+    closePanel();
+    if (alreadyOpen) return;
+
+    const panel = panelFor(button);
+    panel.hidden = false;
+    button.setAttribute('aria-expanded', 'true');
+    openButton = button;
+    if (panel.contains(searchInput)) searchInput.focus();
+  });
+
+  document.addEventListener('click', event => {
+    if (!siteHeader.contains(event.target)) closePanel();
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && openButton) {
+      event.preventDefault();
+      closePanel(true);
+    }
+  });
+
+  const categoryNames = {
+    soap: 'мыло', face: 'косметика для лица', body: 'косметика для тела',
+    hair: 'для волос', tea: 'чай', set: 'набор'
+  };
+  const normalize = value => String(value ?? '').toLocaleLowerCase('ru').replace(/ё/g, 'е');
+  const products = typeof PRODUCTS === 'undefined' ? [] : PRODUCTS;
+  const searchIndex = products.map(product => ({
+    product,
+    name: normalize(product.name),
+    text: normalize([product.name, categoryNames[product.category], product.description].join(' '))
+  }));
+
+  searchInput.addEventListener('input', () => {
+    const words = normalize(searchInput.value).match(/[\p{L}\p{N}]+/gu) || [];
+    searchResults.replaceChildren();
+    searchStatus.textContent = '';
+    if (!words.length) return;
+
+    const nameMatches = [];
+    const detailMatches = [];
+    for (const entry of searchIndex) {
+      if (words.every(word => entry.name.includes(word))) nameMatches.push(entry);
+      else if (words.every(word => entry.text.includes(word))) detailMatches.push(entry);
+    }
+
+    for (const { product } of [...nameMatches, ...detailMatches]) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.className = 'header-panel-link';
+      link.href = `product.html?id=${encodeURIComponent(product.id)}`;
+      link.textContent = product.name;
+      item.append(link);
+      searchResults.append(item);
+    }
+    if (!searchResults.childElementCount) {
+      searchStatus.textContent = searchIndex.length ? 'Ничего не найдено' : 'Поиск временно недоступен';
+    }
+  });
+
+  searchInput.addEventListener('keydown', event => {
+    const firstResult = searchResults.querySelector('a');
+    if (event.key === 'Enter' && firstResult) firstResult.click();
+  });
 })();
