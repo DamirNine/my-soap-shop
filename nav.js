@@ -45,8 +45,6 @@ document.addEventListener('click', (e) => {
 (function () {
   const page = location.pathname.split('/').pop() || 'index.html';
 
-  const isActive = (p) => page === p ? 'active' : '';
-
   const catalogPages = ['soap.html','cosmetics.html','teas.html','sets.html'];
   const catalogActive = catalogPages.includes(page) ? 'active' : '';
 
@@ -57,9 +55,8 @@ document.addEventListener('click', (e) => {
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
         </button>
         <nav id="header-navigation" class="header-panel header-navigation" aria-label="Основное меню" hidden>
-          <a href="index.html" class="header-panel-link ${isActive('index.html')}">Главная</a>
-          <a href="index.html#catalog" class="header-panel-link ${catalogActive}">Каталог</a>
           <a href="index.html#about" class="header-panel-link">Обо мне</a>
+          <a href="index.html#catalog" class="header-panel-link ${catalogActive}">Каталог</a>
           <a href="index.html#contacts" class="header-panel-link">Контакты</a>
         </nav>
       </div>
