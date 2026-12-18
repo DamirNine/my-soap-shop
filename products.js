@@ -1,4 +1,4 @@
-// Обновлено через панель управления Emi Hortis: 17.12.2026, 23:31:17
+// Обновлено через панель управления Emi Hortis: 18.12.2026, 05:06:30
 
 const PRODUCTS = [
 
@@ -148,6 +148,14 @@ const PRODUCTS = [
 
   { id: 41, name: "ТОМАТ И БАЗИЛИК для всех типов кожи", category: "soap", subcategory: "archive",
     description: "",
-    weight: null, price: null, image: "images/img_4883.jpg", featured: false }
+    weight: null, price: null, image: "images/img_4883.jpg", featured: false },
+
+  { id: 42, name: "Шампунь твердый «Розмарин и Крапива»", category: "hair", subcategory: null,
+    description: "",
+    weight: null, price: null, image: null, featured: false },
+
+  { id: 43, name: "ТАВОЛГА и ТОПЛЕНОЕ МОЛОКО", category: "soap", subcategory: "dry",
+    description: "",
+    weight: null, price: null, image: null, featured: false }
 
 ];
