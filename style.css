@@ -626,9 +626,9 @@ footer {
     inset: 0;
     background: var(--hero-background) center 30% / cover no-repeat;
     /* Limit the left shift to the photo available beyond the right edge. */
-    background-position-x: max(100%, 50% - 10px);
+    background-position-x: max(100%, 50% - 5px);
     transform: scale(1.2);
-    transform-origin: right 40%;
+    transform-origin: 90% 40%;
   }
 }
 
@@ -637,7 +637,7 @@ footer {
     min-height: calc(100svh - 64px);
     padding-bottom: 25svh;
   }
-  .hero-photo::before { transform-origin: right 70%; }
+  .hero-photo::before { transform-origin: 90% 70%; }
 }
 
 @media (max-width: 1024px) and (hover: none) and (pointer: coarse) {
