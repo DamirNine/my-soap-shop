@@ -62,6 +62,9 @@ document.addEventListener('click', (e) => {
         </nav>
       </div>
       <a href="index.html" class="header-brand">
+        <span class="header-emblem" aria-hidden="true">
+          <img src="images/emi-hortis-crest.png" alt="">
+        </span>
         <span class="logo-title">Emi Hortis</span>
         <span class="logo-year">2016</span>
       </a>
