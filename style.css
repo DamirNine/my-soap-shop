@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Marck+Script&family=Oregano&family=Pinyon+Script&family=Raleway:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Marck+Script&family=Oregano&family=Raleway:wght@400;500;600;700&display=swap');
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -52,8 +52,11 @@ a { text-decoration: none; color: inherit; }
   gap: 4px;
   color: var(--text);
 }
-.logo-title {
+.logo-title, .hero-title, .footer-logo, .brand-wordmark {
   font-family: 'Oregano', cursive;
+  font-weight: 400;
+}
+.logo-title {
   font-size: clamp(27px, 8.5vw, 46px);
   line-height: 1;
   color: var(--text);
@@ -188,7 +191,6 @@ a { text-decoration: none; color: inherit; }
 }
 .hero-photo { display: none; }
 .hero-title {
-  font-family: 'Pinyon Script', 'Marck Script', cursive;
   font-size: 220px;
   color: #ffffff;
   line-height: 1;
@@ -472,7 +474,6 @@ footer {
   padding: 20px 48px;
 }
 .footer-logo {
-  font-family: 'Pinyon Script', 'Marck Script', cursive;
   font-size: 52px;
   color: var(--text);
   margin-bottom: 4px;
@@ -569,7 +570,6 @@ footer {
     padding: 60px 20px 360px;
   }
   .hero-btns { flex-direction: column; align-items: center; }
-  .footer-logo { font-family: 'Oregano', cursive; }
   .footer-links { flex-direction: row; flex-wrap: nowrap; gap: 16px; justify-content: center; }
   .hero-title { font-size: 86px; margin-top: 40px; margin-bottom: 6px; }
   .hero-sub { font-size: 17px; letter-spacing: 2px; margin-bottom: 20px; }

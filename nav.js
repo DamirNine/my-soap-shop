@@ -111,7 +111,7 @@ document.addEventListener('click', (e) => {
         </a>
       </div>
       <div class="footer-sub" style="margin-top: 16px; margin-bottom: 12px;">Москва</div>
-      <div class="footer-copy">© 2026 Emi Hortis</div>
+      <div class="footer-copy">© 2026 <span class="brand-wordmark">Emi Hortis</span></div>
     </footer>
   `;
 

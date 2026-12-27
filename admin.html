@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Emi Hortis — Управление</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oregano&display=swap">
   <style>
     :root {
       --bg:      #111;
@@ -43,6 +44,7 @@
     }
     .login-logo  { font-size: 56px; margin-bottom: 8px; }
     .login-title { font-size: 26px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .login-title, .brand-wordmark { font-family: 'Oregano', cursive; font-weight: 400; }
     .login-sub   { font-size: 14px; color: var(--text2); margin-bottom: 36px; }
     .login-form  { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 12px; }
     .field-group { display: flex; flex-direction: column; gap: 6px; }
@@ -211,7 +213,7 @@
 
 <div id="main-screen" class="hidden">
   <div class="header">
-    <div class="header-title">🧼 Emi Hortis</div>
+    <div class="header-title">🧼 <span class="brand-wordmark">Emi Hortis</span></div>
     <div style="display:flex;align-items:center;gap:6px">
       <button class="btn btn-small btn-accent" id="add-btn" onclick="openAdd()">+ Добавить</button>
       <button class="btn-icon" onclick="confirmLogout()">↩</button>
