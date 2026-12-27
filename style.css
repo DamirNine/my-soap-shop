@@ -557,6 +557,7 @@ footer {
 .where-to-buy-page .site-header { flex-shrink: 0; }
 .where-to-buy-page .where-to-buy { flex: 1; text-align: center; }
 .where-to-buy .section-title { font-size: 26px; margin-bottom: 12px; }
+.where-to-buy-address { margin: 20px 0; }
 .where-to-buy-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 
 /* ─── RESPONSIVE ─── */
