@@ -57,7 +57,7 @@ document.addEventListener('click', (e) => {
         <nav id="header-navigation" class="header-panel header-navigation" aria-label="Основное меню" hidden>
           <a href="index.html#about" class="header-panel-link">Обо мне</a>
           <a href="index.html#catalog" class="header-panel-link ${catalogActive}">Каталог</a>
-          <a href="where-to-buy.html" class="header-panel-link mobile-buy-only ${page === 'where-to-buy.html' ? 'active' : ''}">Где купить</a>
+          <a href="where-to-buy.html" class="header-panel-link ${page === 'where-to-buy.html' ? 'active' : ''}">Где купить</a>
           <a href="index.html#contacts" class="header-panel-link">Контакты</a>
         </nav>
       </div>

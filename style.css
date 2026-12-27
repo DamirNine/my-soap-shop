@@ -122,7 +122,6 @@ a { text-decoration: none; color: inherit; }
   padding: 8px 12px;
   border-radius: 6px;
 }
-.mobile-buy-only { display: none; }
 .header-search {
   width: min(390px, calc(100vw - var(--header-gutter) - var(--header-gutter)));
   padding: 10px;
@@ -643,7 +642,6 @@ footer {
   .header-brand { --header-emblem-size: calc(var(--logo-font-size) * 42 / 46); }
   .site-header { height: 108px; }
   html { scroll-padding-top: 108px; }
-  .mobile-buy-only { display: block; }
 }
 
 @media (max-width: 480px) {
