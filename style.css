@@ -2,7 +2,7 @@
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-padding-top: 72px; }
+html { scroll-padding-top: 116px; }
 
 :root {
   --cream:   #faf7f2;
@@ -37,7 +37,7 @@ a { text-decoration: none; color: inherit; }
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  height: 72px;
+  height: 116px;
   padding: 0 var(--header-gutter);
   background: var(--white);
   border-bottom: 1px solid var(--border);
@@ -49,10 +49,10 @@ a { text-decoration: none; color: inherit; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   color: var(--text);
 }
-.header-emblem { display: none; }
+.header-emblem { display: block; width: 46px; height: 46px; overflow: hidden; }
 .header-emblem img { display: block; width: 100%; height: 100%; object-fit: contain; transform: scale(1.5); }
 .logo-title, .hero-title, .footer-logo, .brand-wordmark {
   font-family: 'Oregano', cursive;
@@ -556,16 +556,16 @@ footer {
 @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
   .hero {
     background-position: center 25%;
-    padding-bottom: clamp(90px, 14vh, 135px);
+    padding-bottom: calc(clamp(90px, 14vh, 135px) + 44px);
   }
 }
 
 @media (max-width: 768px) {
   .btn-primary { font-size: 12px; padding: 10px 22px; letter-spacing: 1px; }
   .btn-outline { font-size: 12px; padding: 10px 22px; letter-spacing: 1px; }
-  .site-header { height: 64px; }
+  .site-header { height: 108px; }
   .header-actions { gap: 0; }
-  html { scroll-padding-top: 64px; }
+  html { scroll-padding-top: 108px; }
   .hero {
     background-position: center 30%;
     min-height: 115vh;
@@ -634,8 +634,6 @@ footer {
 @media (max-width: 1024px) and (hover: none) and (pointer: coarse) {
   .site-header { height: 108px; }
   html { scroll-padding-top: 108px; }
-  .header-brand { gap: 2px; }
-  .header-emblem { display: block; width: 46px; height: 46px; overflow: hidden; }
   .mobile-buy-only { display: block; }
   .where-to-buy { text-align: center; }
   .where-to-buy .section-title { font-size: 26px; margin-bottom: 12px; }
