@@ -102,7 +102,7 @@ document.addEventListener('click', (e) => {
       <div id="contacts" class="footer-links">
         <a href="https://t.me/EmiliaHortis" target="_blank" class="footer-icon">
           <img src="https://cdn.simpleicons.org/telegram/4a7c59" alt="Telegram" onerror="this.outerHTML='Telegram'">
-          <span>Telegram<br>канал</span>
+          <span>Telegram</span>
         </a>
         <a href="https://www.instagram.com/emi_hortis" target="_blank" class="footer-icon">
           <img src="https://cdn.simpleicons.org/instagram/4a7c59" alt="Instagram" onerror="this.outerHTML='Instagram'">
