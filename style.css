@@ -115,6 +115,7 @@ a { text-decoration: none; color: inherit; }
   padding: 8px 12px;
   border-radius: 6px;
 }
+.mobile-buy-only { display: none; }
 .header-search {
   width: min(390px, calc(100vw - var(--header-gutter) - var(--header-gutter)));
   padding: 10px;
@@ -626,6 +627,13 @@ footer {
     padding-bottom: 25svh;
   }
   .hero-photo::before { transform-origin: right 70%; }
+}
+
+@media (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+  .mobile-buy-only { display: block; }
+  .where-to-buy { text-align: center; }
+  .where-to-buy .section-title { font-size: 26px; margin-bottom: 12px; }
+  .where-to-buy-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 }
 
 @media (max-width: 480px) {
