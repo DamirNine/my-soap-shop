@@ -46,20 +46,22 @@ a { text-decoration: none; color: inherit; }
 .header-actions { display: flex; justify-self: end; align-items: center; gap: 4px; }
 
 .header-brand {
+  --logo-font-size: clamp(27px, 8.5vw, 46px);
+  --header-emblem-size: 42px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
   color: var(--text);
 }
-.header-emblem { display: block; width: 42px; height: 42px; overflow: hidden; }
+.header-emblem { display: block; width: var(--header-emblem-size); height: var(--header-emblem-size); overflow: hidden; }
 .header-emblem img { display: block; width: 100%; height: 100%; object-fit: contain; transform: scale(1.5); }
 .logo-title, .hero-title, .footer-logo, .brand-wordmark {
   font-family: 'Oregano', cursive;
   font-weight: 400;
 }
 .logo-title {
-  font-size: clamp(27px, 8.5vw, 46px);
+  font-size: var(--logo-font-size);
   line-height: 1;
   color: var(--text);
   letter-spacing: 0.02em;
@@ -638,6 +640,7 @@ footer {
 }
 
 @media (max-width: 1024px) and (hover: none) and (pointer: coarse) {
+  .header-brand { --header-emblem-size: calc(var(--logo-font-size) * 42 / 46); }
   .site-header { height: 108px; }
   html { scroll-padding-top: 108px; }
   .mobile-buy-only { display: block; }
