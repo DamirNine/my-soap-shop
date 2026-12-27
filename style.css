@@ -558,6 +558,7 @@ footer {
 .where-to-buy-page .where-to-buy { flex: 1; text-align: center; }
 .where-to-buy .section-title { font-size: 26px; margin-bottom: 12px; }
 .where-to-buy-address { margin: 20px 0; }
+.where-to-buy-address .address-icon { width: 20px; height: 20px; color: var(--green); margin-right: 6px; vertical-align: -4px; }
 .where-to-buy-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 
 /* ─── RESPONSIVE ─── */
