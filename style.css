@@ -52,7 +52,7 @@ a { text-decoration: none; color: inherit; }
   gap: 2px;
   color: var(--text);
 }
-.header-emblem { display: block; width: 46px; height: 46px; overflow: hidden; }
+.header-emblem { display: block; width: 42px; height: 42px; overflow: hidden; }
 .header-emblem img { display: block; width: 100%; height: 100%; object-fit: contain; transform: scale(1.5); }
 .logo-title, .hero-title, .footer-logo, .brand-wordmark {
   font-family: 'Oregano', cursive;
@@ -552,6 +552,12 @@ footer {
   box-shadow: 0 8px 28px rgba(0,0,0,0.12);
 }
 
+.where-to-buy-page { background: #f5e2cc; display: flex; flex-direction: column; min-height: 100vh; }
+.where-to-buy-page .site-header { flex-shrink: 0; }
+.where-to-buy-page .where-to-buy { flex: 1; text-align: center; }
+.where-to-buy .section-title { font-size: 26px; margin-bottom: 12px; }
+.where-to-buy-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
 /* ─── RESPONSIVE ─── */
 @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
   .hero {
@@ -635,9 +641,6 @@ footer {
   .site-header { height: 108px; }
   html { scroll-padding-top: 108px; }
   .mobile-buy-only { display: block; }
-  .where-to-buy { text-align: center; }
-  .where-to-buy .section-title { font-size: 26px; margin-bottom: 12px; }
-  .where-to-buy-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 }
 
 @media (max-width: 480px) {
